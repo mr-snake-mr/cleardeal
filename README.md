@@ -12,6 +12,8 @@ A freelancer's contract is written once, when the client knows least. Every requ
 
 ClearDeal answers that question with a citation, not an opinion.
 
+**Live demo:** <https://cleardeal.onrender.com/> — hosted on Render's free plan, so the first request can take up to a minute to wake the instance.
+
 
 
 > **The scope comparison is checked, not believed.** The agreement is stored as versioned structured sections. Every incoming request is classified against one specific approved version, and every citation must resolve to a real `agreement_sections.id` **and** quote text that actually appears in that section. A citation that fails either check is downgraded to `NEEDS_CLARIFICATION` — never quietly accepted.
@@ -42,7 +44,8 @@ That rejection rule is the whole product. An AI that reads contracts is not nove
 | Live PayPal capture | **not run** - needs sandbox credentials (A-1, A-2) |
 | Live Gemini call | **not run** - no API key has been used |
 | Change approval into `v(n+1)` | **not built** - needs a pricing decision, see `docs/13` |
-| Video, Render deploy | not done; `render.yaml` has never run |
+| Render deploy | **live** at <https://cleardeal.onrender.com/> - `render.yaml` ran; the free plan sleeps, so the first load takes up to a minute, and the SQLite file is wiped on every spin-down |
+| Demo video | not made; `demo/` holds the recording script, not a rendered file |
 
 `./verify.ps1` runs the skill gate, lint, a migration round trip and the suite in one command and
 prints VERIFIED or fails. That is the shortest honest answer to "is it real".
